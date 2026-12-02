@@ -141,7 +141,7 @@ restriction Eq:
   / <FORMULA> | <FORMULA>
   / not <FORMULA>
   / <FORMULA> ==> <FORMULA>
-  / <FACT> @ {#}?<VAR>
+  / <ACTION-FACT> @ {#}?<VAR>
   / {#}?<VAR> < {#}?<VAR>
   / <TERM> = <TERM>
 
@@ -151,13 +151,13 @@ restriction Eq:
   / <VAR>( LIST{ <TERM> }* )
 
 <ACTION-FACT> ::=
-  {!}?<CAPITALIZED-VAR>( LIST{ <TERM> }* )
+  <CAPITALIZED-VAR>( LIST{ <TERM> }* )
 
 <RESERVED-FACT> ::=
   Out(<TERM>) / In(<TERM>) / Fr({~}?<VAR>)
 
 <FACT> ::=
-  <ACTION-FACT> / <RESERVED-FACT>
+  {!}?<ACTION-FACT> / <RESERVED-FACT>
 ```
 
 Conventions:
