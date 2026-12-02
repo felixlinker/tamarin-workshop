@@ -123,7 +123,7 @@ restriction Eq:
 <RULE> ::=
   rule <VAR>:
     { let LIST{ <VAR> = <TERM> }+ in }?
-    [ LIST{ <FACT> }* ] --{[ LIST{ <ACTION-FACT> }* ]-}?> [ LIST{ <FACT> }* ]
+    [ LIST{ <FACT> }* ] --{[ LIST{ <LINEAR-FACT> }* ]-}?> [ LIST{ <FACT> }* ]
 
 <LEMMA> ::=
   lemma <VAR>{[ LIST{ <ANNOTATION> }* ]}?:
@@ -141,7 +141,7 @@ restriction Eq:
   / <FORMULA> | <FORMULA>
   / not <FORMULA>
   / <FORMULA> ==> <FORMULA>
-  / <ACTION-FACT> @ {#}?<VAR>
+  / <LINEAR-FACT> @ {#}?<VAR>
   / {#}?<VAR> < {#}?<VAR>
   / <TERM> = <TERM>
 
@@ -150,14 +150,14 @@ restriction Eq:
   / '<STRING>'
   / <VAR>( LIST{ <TERM> }* )
 
-<ACTION-FACT> ::=
+<LINEAR-FACT> ::=
   <CAPITALIZED-VAR>( LIST{ <TERM> }* )
 
 <RESERVED-FACT> ::=
   Out(<TERM>) / In(<TERM>) / Fr({~}?<VAR>)
 
 <FACT> ::=
-  {!}?<ACTION-FACT> / <RESERVED-FACT>
+  {!}?<LINEAR-FACT> / <RESERVED-FACT>
 ```
 
 Conventions:
